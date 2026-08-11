@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0908;
+  --foreground: #faf8f5;
+  --surface: rgba(255, 250, 240, 0.05);
+  --muted: #a8a29e;
+  --accent: #f59e0b;
+  --accent-light: #fbbf24;
+  --accent-teal: #2dd4bf;
+  --accent-rose: #fb7185;
+  --border: rgba(255, 250, 240, 0.1);
+  --glass-bg: rgba(255, 250, 240, 0.06);
+  --glass-bg-strong: rgba(255, 250, 240, 0.1);
+  --glass-border: rgba(255, 250, 240, 0.14);
+  --glass-blur: 24px;
+  --neo-shadow: #f59e0b;
+  --neo-shadow-dark: #0a0908;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-rose: var(--accent-rose);
+  --color-border: var(--border);
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-dm-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Gradient mesh background */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(245, 158, 11, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(45, 212, 191, 0.1) 0%, transparent 45%),
+    radial-gradient(ellipse 70% 60% at 70% 80%, rgba(251, 113, 133, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 20% 90%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+    var(--background);
+}
+
+/* Floating orbs */
+.mesh-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: float 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mesh-orb-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(245, 158, 11, 0.25);
+  top: -10%;
+  left: -5%;
+  animation-delay: 0s;
+}
+
+.mesh-orb-2 {
+  width: 400px;
+  height: 400px;
+  background: rgba(45, 212, 191, 0.2);
+  top: 40%;
+  right: -10%;
+  animation-delay: -7s;
+}
+
+.mesh-orb-3 {
+  width: 350px;
+  height: 350px;
+  background: rgba(251, 113, 133, 0.15);
+  bottom: 10%;
+  left: 30%;
+  animation-delay: -14s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+/* Grain overlay */
+.grain-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Glassmorphism */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 250, 240, 0.18);
+}
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 250, 240, 0.08) 0%,
+    rgba(255, 250, 240, 0.02) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 250, 240, 0.12) 0%,
+    rgba(255, 250, 240, 0.04) 100%
+  );
+  border-color: rgba(245, 158, 11, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(245, 158, 11, 0.1),
+    inset 0 1px 0 rgba(255, 250, 240, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Neobrutalism */
+.neo-btn {
+  border: 2px solid var(--foreground);
+  box-shadow: 4px 4px 0 var(--neo-shadow);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neo-btn:hover {
+  box-shadow: 6px 6px 0 var(--neo-shadow);
+  transform: translate(-2px, -2px);
+}
+
+.neo-btn:active {
+  box-shadow: 2px 2px 0 var(--neo-shadow);
+  transform: translate(2px, 2px);
+}
+
+.neo-badge {
+  border: 2px solid var(--foreground);
+  box-shadow: 2px 2px 0 var(--accent);
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.neo-card-accent {
+  border: 2px solid var(--foreground);
+  box-shadow: 6px 6px 0 var(--neo-shadow);
+}
+
+.neo-card-accent:hover {
+  box-shadow: 8px 8px 0 var(--neo-shadow);
+  transform: translate(-2px, -2px);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-teal) 50%, var(--accent-rose) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer line */
+.shimmer-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 158, 11, 0.5),
+    rgba(45, 212, 191, 0.5),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Glow pulse */
+.glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.prose-content p {
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.prose-content p + p {
+  margin-top: 1.25rem;
+}
+
+/* Glass inputs */
+.glass-input {
+  background: rgba(255, 250, 240, 0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: var(--foreground);
+  transition: all 0.3s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.glass-input::placeholder {
+  color: rgba(168, 162, 158, 0.6);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.3);
+  border-radius: 4px;
+}
+
+body.custom-cursor,
+body.custom-cursor a,
+body.custom-cursor button,
+body.custom-cursor [role="button"],
+body.custom-cursor input,
+body.custom-cursor textarea,
+body.custom-cursor select,
+body.custom-cursor summary {
+  cursor: none !important;
+}
+
+.perspective-\[1000px\] {
+  perspective: 1000px;
+}
